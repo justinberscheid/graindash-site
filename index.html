@@ -21,7 +21,7 @@ TYPE   Bebas Neue display, Plus Jakarta Sans UI, Public Sans reading text.
 */
 :root{--bg:#070807;--bg2:#0b0d0b;--panel:#101310;--panel2:#141814;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
 --ink:#f3f1ea;--mute:rgba(243,241,234,.64);--faint:rgba(243,241,234,.4);--green:#28BD35;--hi:#3DE84C;--deep:#0d3b14;
---display:"Bebas Neue",Impact,sans-serif;--ui:"Plus Jakarta Sans",system-ui,sans-serif;--body:"Public Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.75,.25,1);--tb:39px}
+--display:"Bebas Neue",Impact,sans-serif;--ui:"Plus Jakarta Sans",system-ui,sans-serif;--body:"Public Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.75,.25,1);--tb:3px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--tb) + 16px);background:var(--bg);overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;padding-top:var(--tb);-webkit-font-smoothing:antialiased}
@@ -49,16 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--hi);outline-offset:3px;border-radius:6px}
 /* ---------- topbar ---------- */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:300}
-.promo{display:flex;align-items:center;height:36px;background:linear-gradient(90deg,#22a92e,#33d044,#22a92e);color:#062b0c;overflow:hidden}
-.promo-track{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.promo-run{display:flex;width:max-content;animation:promo 38s linear infinite}
-.promo.paused .promo-run{animation-play-state:paused}
-.promo-msg{display:flex;align-items:center;gap:14px;padding:0 34px;font:800 .86rem var(--ui);letter-spacing:.04em;white-space:nowrap}
-.promo-msg span{font-weight:600}
-.promo-msg i{width:5px;height:5px;border-radius:50%;background:#062b0c;opacity:.6}
 @keyframes promo{to{transform:translateX(-50%)}}
-.promo-btn{width:44px;height:36px;display:grid;place-items:center;border-left:1px solid rgba(6,43,12,.25)}
-.promo-btn svg{width:14px;height:14px;fill:#062b0c}
 .prog{height:3px;background:rgba(7,8,7,.92)}.prog b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--hi));box-shadow:0 0 12px rgba(61,232,76,.6)}
 /* ---------- nav ---------- */
 .nav{position:relative;z-index:50;background:linear-gradient(180deg,rgba(7,8,7,.96),rgba(7,8,7,.75));border-bottom:1px solid var(--line)}
@@ -298,7 +289,6 @@ footer{padding:80px 0 40px;background:#050605;border-top:1px solid var(--line)}
 }
 @media (max-width:640px){
  body{font-size:16px}.wrap{width:calc(100% - 36px)}
- .promo{height:auto;min-height:40px}.promo-msg{font-size:.78rem;padding:0 22px}
  .nav .wrap{height:64px}.nav .logo img{height:24px}.nav .btn{min-height:40px;padding:0 16px}
  .hero{padding:26px 0 40px}.hero .shade{background:linear-gradient(180deg,rgba(7,9,7,.9),rgba(7,9,7,.72) 50%,rgba(7,8,7,.95))}
  .hero h1{font-size:clamp(2.7rem,12.5vw,3.8rem)}.hero h1 .nw{display:block}
@@ -339,13 +329,6 @@ footer{padding:80px 0 40px;background:#050605;border-top:1px solid var(--line)}
 <body class="grain">
 
 <div class="topbar" id="topbar">
- <div class="promo" id="promo">
-  <div class="promo-track"><div class="promo-run">
-   <div class="promo-msg">BLACK FRIDAY 30% OFF <i></i> <span>Offer Expires November 28th</span></div><div class="promo-msg">BLACK FRIDAY 30% OFF <i></i> <span>Offer Expires November 28th</span></div><div class="promo-msg">BLACK FRIDAY 30% OFF <i></i> <span>Offer Expires November 28th</span></div><div class="promo-msg">BLACK FRIDAY 30% OFF <i></i> <span>Offer Expires November 28th</span></div>
-   <div class="promo-msg">BLACK FRIDAY 30% OFF <i></i> <span>Offer Expires November 28th</span></div><div class="promo-msg">BLACK FRIDAY 30% OFF <i></i> <span>Offer Expires November 28th</span></div><div class="promo-msg">BLACK FRIDAY 30% OFF <i></i> <span>Offer Expires November 28th</span></div><div class="promo-msg">BLACK FRIDAY 30% OFF <i></i> <span>Offer Expires November 28th</span></div>
-  </div></div>
-  <button class="promo-btn" id="promoBtn" aria-label="Pause announcement"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
- </div>
  <div class="prog"><b id="prog"></b></div>
 </div>
 
@@ -585,10 +568,9 @@ footer{padding:80px 0 40px;background:#050605;border-top:1px solid var(--line)}
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-/* topbar height, progress, promo pause */
+/* topbar height, progress */
 const tb=$('#topbar');const setTb=()=>document.documentElement.style.setProperty('--tb',tb.offsetHeight+'px');setTb();addEventListener('resize',setTb);addEventListener('load',setTb);
 const prog=$('#prog');
-$('#promoBtn').addEventListener('click',()=>{const p=$('#promo');p.classList.toggle('paused');$('#promoBtn').setAttribute('aria-label',p.classList.contains('paused')?'Play announcement':'Pause announcement');});
 /* icons */
 const IC={bin:'<path d="M4 20V10l8-6 8 6v10M8 20v-6h8v6"/>',tag:'<path d="M20.6 13.4 12 22l-9-9V3h10z"/><circle cx="7.5" cy="7.5" r="1.5"/>',plan:'<path d="M3 3v18h18M7 15l4-4 3 3 6-6"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/>',team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
 /* hero tour */
