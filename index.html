@@ -325,6 +325,24 @@ footer{padding:80px 0 40px;background:#050605;border-top:1px solid var(--line)}
 .fm-dots{display:flex;justify-content:center;gap:6px}.fm-dots i{width:6px;height:6px;border-radius:3px;background:var(--line2);transition:all .3s}.fm-dots i.on{width:22px;background:var(--hi)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}.new li{opacity:1;transform:none}.old li .t{background-size:100% 1.5px}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1381139677004347');
+fbq('track','PageView');
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a||!window.fbq) return;
+  var h=a.getAttribute('href')||'', t=(a.textContent||'').trim();
+  if(h.indexOf('graindashapp.net')>-1 && !/log\s*in/i.test(t)){ fbq('track','Lead',{content_name:t||'Start Free Trial'}); }
+  else if(h.indexOf('apps.apple.com')>-1){ fbq('trackCustom','AppStoreClick'); }
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1381139677004347&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body class="grain">
 
