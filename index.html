@@ -334,6 +334,12 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1381139677004347');
 fbq('track','PageView');
+(function(){try{var m=location.search.match(/[?&]fbclid=([^&#]+)/);if(m){localStorage.setItem('gd_fbclid',JSON.stringify({v:decodeURIComponent(m[1]),t:Date.now()}));}}catch(_){}})();
+function gdFbclid(){try{var o=JSON.parse(localStorage.getItem('gd_fbclid')||'null');if(o&&o.v&&Date.now()-o.t<7776000000)return o.v;}catch(_){}return null;}
+document.addEventListener('click',function(e){
+  var l=e.target.closest&&e.target.closest('a[href*="graindashapp.net"]'),id=l&&gdFbclid();
+  if(id){try{var u=new URL(l.href);if(!u.searchParams.get('fbclid')){u.searchParams.set('fbclid',id);l.href=u.toString();}}catch(_){}}
+},true);
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]'); if(!a||!window.fbq) return;
   var h=a.getAttribute('href')||'', t=(a.textContent||'').trim();
